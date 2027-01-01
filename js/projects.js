@@ -194,6 +194,10 @@
     const nextUrl = name === 'home' ? location.pathname + location.search : `#${name}`;
     history.replaceState(null, '', nextUrl);
 
+    if (animate && innerWidth <= 920) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
     if (window.Site && Site.refreshCursor) {
       Site.refreshCursor();
       setTimeout(() => Site.refreshCursor(), 380);
@@ -214,7 +218,7 @@
   });
 
   addEventListener('wheel', e => {
-    if (locked) return;
+    if (locked || innerWidth <= 920) return;
     const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
     if (Math.abs(d) < 18) return;
     step(d > 0 ? 1 : -1);
@@ -231,6 +235,12 @@
     if (locked || !e.changedTouches[0]) return;
     const dx = touchX - e.changedTouches[0].clientX;
     const dy = touchY - e.changedTouches[0].clientY;
+    if (innerWidth <= 920) {
+      if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+        step(dx > 0 ? 1 : -1);
+      }
+      return;
+    }
     const d = Math.abs(dx) > Math.abs(dy) ? dx : dy;
     if (d > 48) step(1);
     else if (d < -48) step(-1);

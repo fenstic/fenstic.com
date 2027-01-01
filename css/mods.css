@@ -1267,6 +1267,17 @@ html[data-theme="trog"] .mod-spec-cell:hover {
 }
 
 @media (max-width: 920px) {
+  .mod-shell {
+    padding: max(20px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+    gap: 24px;
+  }
+
+  .mod-main {
+    justify-content: flex-start;
+    gap: 18px;
+  }
+
+  .mod-matrix,
   .mod-specs,
   .mod-meta-bar,
   .issue-panel,
@@ -1274,6 +1285,7 @@ html[data-theme="trog"] .mod-spec-cell:hover {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .mod-card,
   .mod-spec-cell,
   .mod-meta-cell,
   .issue-form {
@@ -1281,8 +1293,136 @@ html[data-theme="trog"] .mod-spec-cell:hover {
     border-bottom: 1px solid rgba(148, 184, 255, 0.11);
   }
 
+  html[data-theme="lumen"] .mod-spec-cell,
+  html[data-theme="lumen"] .mod-meta-cell {
+    border-bottom-color: rgba(191, 166, 224, 0.12);
+  }
+
+  html[data-theme="poop"] .mod-spec-cell,
+  html[data-theme="poop"] .mod-meta-cell {
+    border-bottom-color: rgba(229, 185, 78, 0.12);
+  }
+
+  html[data-theme="trog"] .mod-spec-cell,
+  html[data-theme="trog"] .mod-meta-cell {
+    border-bottom-color: rgba(250, 204, 21, 0.12);
+  }
+
+  .mod-card:last-child,
   .mod-spec-cell:last-child,
   .mod-meta-cell:last-child {
     border-bottom: 0;
+  }
+
+  .mod-card-link {
+    padding: 20px 18px 16px;
+  }
+
+  .mod-spec-cell {
+    padding: 18px 18px;
+  }
+
+  .mod-meta-cell {
+    padding: 12px 18px;
+  }
+
+  .issue-form,
+  .issue-side {
+    padding: 20px 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .mod-hero {
+    gap: 16px;
+  }
+
+  .mod-hero-id {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .mod-hero-icon,
+  .mod-hero-icon.pixel {
+    width: 60px;
+    height: 60px;
+  }
+
+  .hero-name.mod-title {
+    font-size: clamp(32px, 10vw, 48px);
+  }
+
+  .hero-name.mod-title.compact {
+    font-size: clamp(22px, 6.2vw, 34px);
+  }
+
+  .mod-lead {
+    font-size: 14px;
+  }
+
+  .mod-hero-acts {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .mod-btn {
+    padding: 10px 16px;
+    font-size: 13.5px;
+  }
+
+  .p3-title {
+    font-size: clamp(26px, 7.5vw, 34px);
+  }
+
+  .mod-card-title {
+    font-size: 19px;
+  }
+
+  .mod-card-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .mod-card-icon.pixel {
+    width: 44px;
+    height: 44px;
+  }
+
+  .ll-stage {
+    padding: 16px 4px 12px;
+  }
+
+  .ll-viewport {
+    height: 184px;
+  }
+
+  .ll-row {
+    font-size: clamp(19px, 5.4vw, 26px);
+    padding: 8px 6px;
+  }
+
+  .ll-gate-btn {
+    padding: 12px 22px;
+    font-size: 14px;
+  }
+
+  .mod-input,
+  .mod-textarea {
+    font-size: 16px;
+    padding: 11px 13px;
+  }
+
+  .issue-pill {
+    padding: 8px 13px;
+    font-size: 13px;
+  }
+
+  .issue-actions {
+    gap: 8px;
+  }
+
+  .issue-status {
+    width: 100%;
   }
 }

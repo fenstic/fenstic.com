@@ -48,6 +48,10 @@ button {
   cursor: pointer;
 }
 
+a, button {
+  -webkit-tap-highlight-color: transparent;
+}
+
 img, a {
   -webkit-user-drag: none;
 }
@@ -1672,13 +1676,59 @@ html:not(.ready) .space-shell {
 
 @media (max-width: 920px) {
   .page-dots {
-    display: none;
+    left: 50%;
+    top: max(12px, env(safe-area-inset-top));
+    transform: translateX(-50%);
+    flex-direction: row;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(5, 9, 20, 0.78);
+    border: 1px solid rgba(148, 184, 255, 0.14);
+  }
+
+  .page-dot {
+    width: 7px;
+    height: 7px;
+  }
+
+  .page-dot.active {
+    width: 22px;
+    height: 7px;
   }
 
   .space-shell {
     height: auto;
     min-height: 100dvh;
     overflow: visible;
+    padding: calc(54px + env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+    gap: 24px;
+  }
+
+  .view-stage {
+    position: relative;
+  }
+
+  .view:not(.active) {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 0;
+    overflow: hidden;
+  }
+
+  #viewHome.active {
+    min-height: calc(100dvh - 180px);
+  }
+
+  #viewProjects,
+  #viewMods {
+    justify-content: flex-start;
+  }
+
+  .p2 {
+    gap: 18px;
   }
 
   .p2-matrix,
@@ -1698,8 +1748,34 @@ html:not(.ready) .space-shell {
     border-bottom: 0;
   }
 
+  .p2-cell-link {
+    padding: 18px 18px 15px;
+  }
+
   .p2-w-slot {
     flex-wrap: wrap;
+    padding: 16px 18px;
+    gap: 12px;
+  }
+
+  .p2-w-desc {
+    white-space: normal;
+  }
+
+  .p2-w-acts {
+    max-width: none;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .p2-w-btn {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+
+  .preview-pop {
+    display: none !important;
   }
 
   .rail,
@@ -1732,19 +1808,58 @@ html:not(.ready) .space-shell {
 
   .deck {
     grid-template-columns: minmax(0, 1fr);
-    justify-items: start;
+    justify-items: center;
+    gap: 16px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(148, 184, 255, 0.08);
+  }
+
+  .foot-links {
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 18px;
   }
 
-  .foot-links,
   .foot-nums {
-    justify-content: flex-start;
+    justify-content: center;
   }
 }
 
 @media (max-width: 600px) {
   .hero-name {
-    font-size: clamp(64px, 19vw, 132px);
+    font-size: clamp(56px, 18vw, 116px);
+  }
+
+  .hero-quote {
+    margin-top: 20px;
+    font-size: clamp(15px, 4.3vw, 18px);
+  }
+
+  .rail-more {
+    margin-top: 22px;
+  }
+
+  .view-trigger {
+    padding: 8px 4px;
+    font-size: 13px;
+  }
+
+  .p2-cell-title {
+    font-size: 18px;
+  }
+
+  .p2-cell-foot {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  .p2-cell-langs {
+    justify-content: flex-start;
+  }
+
+  .stack-group {
+    gap: 20px;
+    padding-right: 20px;
   }
 }
 

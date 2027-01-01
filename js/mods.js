@@ -452,15 +452,26 @@
     const mcInput = document.getElementById('issueMc');
     const loaderInput = document.getElementById('issueLoader');
     const titleInput = document.getElementById('issueTitle');
+    const contactInput = document.getElementById('issueContact');
     const bodyInput = document.getElementById('issueBody');
+    const hpInput = document.getElementById('issueHp');
+    const submitBtn = document.getElementById('issueSubmit');
     const copyBtn = document.getElementById('issueCopy');
     const clearBtn = document.getElementById('issueClear');
+    const statusEl = document.getElementById('issueStatus');
 
     const params = new URLSearchParams(location.search);
     const wantedSlug = params.get('mod');
 
     let selectedMod = MODS.find(m => m.slug === wantedSlug)?.name || MODS[0].name;
     let selectedType = 'Bug';
+    let sending = false;
+
+    const setStatus = (msg, kind = '') => {
+      if (!statusEl) return;
+      statusEl.textContent = msg;
+      statusEl.className = 'issue-status' + (kind ? ` ${kind}` : '');
+    };
 
     if (modPillsWrap) {
       const options = [...MODS.map(m => ({ name: m.name, icon: asset(m.icon), pixel: !!m.pixel })), { name: 'Other', icon: '', pixel: false }];
@@ -488,29 +499,88 @@
       });
     });
 
+    issueForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (sending) return;
+
+      const title = (titleInput?.value || '').trim();
+      const body = (bodyInput?.value || '').trim();
+      if (!title) {
+        setStatus('Add a short summary first.', 'err');
+        titleInput?.focus();
+        return;
+      }
+      if (!body) {
+        setStatus('Add details about the issue.', 'err');
+        bodyInput?.focus();
+        return;
+      }
+
+      sending = true;
+      setStatus('');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<iconify-icon icon="ph:spinner-bold" width="14" height="14" aria-hidden="true"></iconify-icon><span>Sending...</span>';
+      }
+
+      try {
+        const res = await fetch('/api/issue', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            mod: selectedMod,
+            type: selectedType,
+            mc: (mcInput?.value || '').trim(),
+            loader: (loaderInput?.value || '').trim(),
+            contact: (contactInput?.value || '').trim(),
+            title,
+            body,
+            website: hpInput?.value || '',
+          }),
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || 'Could not send report.');
+        }
+
+        if (titleInput) titleInput.value = '';
+        if (bodyInput) bodyInput.value = '';
+        setStatus('Report sent.', 'ok');
+      } catch (err) {
+        setStatus(err.message || 'Could not send report.', 'err');
+      } finally {
+        sending = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<iconify-icon icon="ph:paper-plane-tilt-bold" width="14" height="14" aria-hidden="true"></iconify-icon><span>Submit report</span>';
+        }
+      }
+    });
+
     if (copyBtn) {
       let resetTimer = 0;
       copyBtn.addEventListener('click', () => {
         const title = (titleInput?.value || '').trim() || 'Untitled issue';
         const mc = (mcInput?.value || '').trim() || 'Not specified';
         const loader = (loaderInput?.value || '').trim() || 'Not specified';
+        const contact = (contactInput?.value || '').trim();
         const body = (bodyInput?.value || '').trim() || 'No details provided.';
 
-        const md = [
+        const lines = [
           `**Mod:** ${selectedMod}`,
           `**Type:** ${selectedType}`,
           `**Minecraft:** ${mc}`,
           `**Loader / Mod version:** ${loader}`,
-          `**Summary:** ${title}`,
-          '',
-          body,
-        ].join('\n');
+        ];
+        if (contact) lines.push(`**Contact:** ${contact}`);
+        lines.push(`**Summary:** ${title}`, '', body);
 
-        navigator.clipboard.writeText(md).then(() => {
+        navigator.clipboard.writeText(lines.join('\n')).then(() => {
           clearTimeout(resetTimer);
-          copyBtn.innerHTML = '<iconify-icon icon="ph:check-bold" width="14" height="14" aria-hidden="true"></iconify-icon><span>Copied to clipboard</span>';
+          copyBtn.innerHTML = '<iconify-icon icon="ph:check-bold" width="14" height="14" aria-hidden="true"></iconify-icon><span>Copied</span>';
           resetTimer = setTimeout(() => {
-            copyBtn.innerHTML = '<iconify-icon icon="ph:copy-bold" width="14" height="14" aria-hidden="true"></iconify-icon><span>Copy report</span>';
+            copyBtn.innerHTML = '<iconify-icon icon="ph:copy-bold" width="14" height="14" aria-hidden="true"></iconify-icon><span>Copy</span>';
           }, 2400);
         }).catch(() => {});
       });
@@ -521,7 +591,9 @@
         if (mcInput) mcInput.value = '';
         if (loaderInput) loaderInput.value = '';
         if (titleInput) titleInput.value = '';
+        if (contactInput) contactInput.value = '';
         if (bodyInput) bodyInput.value = '';
+        setStatus('');
       });
     }
 

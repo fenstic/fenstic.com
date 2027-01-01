@@ -877,12 +877,38 @@ html {
   background: rgba(6, 11, 24, 0.92);
 }
 
+.issue-hp {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .issue-actions {
   display: flex;
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
   padding-top: 4px;
+}
+
+.issue-status {
+  font-size: 12.5px;
+  color: var(--blue-soft);
+  font-variation-settings: "wght" 500, "opsz" 14;
+}
+
+.issue-status.err {
+  color: #F87171;
+}
+
+.issue-status.ok {
+  color: #6EE7B7;
+}
+
+.mod-btn:disabled {
+  opacity: 0.6;
+  pointer-events: none;
 }
 
 .issue-side {

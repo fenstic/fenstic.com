@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,slnt,wdth,wght,GRAD,ROND@6..144,-10..0,25..151,1..1000,0..100,0..100&display=swap">
   <link rel="stylesheet" href="../../css/style.css?v=35">
-  <link rel="stylesheet" href="../../css/mods.css?v=16">
+  <link rel="stylesheet" href="../../css/mods.css?v=17">
   <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" defer></script>
   <script src="../../js/core.js" defer></script>
   <script src="../../js/loader.js" defer></script>
@@ -26,7 +26,7 @@
   <script src="../../js/cursor.js?v=3" defer></script>
   <script src="../../js/time.js" defer></script>
   <script src="../../js/discord.js" defer></script>
-  <script src="../../js/mods.js?v=13" defer></script>
+  <script src="../../js/mods.js?v=14" defer></script>
   <script src="../../js/main.js?v=3" defer></script>
 </head>
 <body>
@@ -55,7 +55,9 @@
       </div>
 
       <div class="issue-panel" data-in="mod">
-        <form class="issue-form" id="issueForm" onsubmit="return false;">
+        <form class="issue-form" id="issueForm">
+          <input type="text" id="issueHp" name="website" tabindex="-1" autocomplete="off" class="issue-hp" aria-hidden="true">
+
           <div class="issue-row">
             <span class="issue-label">Mod</span>
             <div class="issue-pills" id="issueModPills"></div>
@@ -90,28 +92,35 @@
             </label>
           </div>
 
-          <label class="issue-row">
-            <span class="issue-label">Summary</span>
-            <input class="mod-input" id="issueTitle" type="text" placeholder="Short description of what broke">
-          </label>
+          <div class="issue-row-2">
+            <label class="issue-row">
+              <span class="issue-label">Summary</span>
+              <input class="mod-input" id="issueTitle" type="text" required placeholder="Short description of what broke">
+            </label>
+            <label class="issue-row">
+              <span class="issue-label">Discord (optional)</span>
+              <input class="mod-input" id="issueContact" type="text" placeholder="@username">
+            </label>
+          </div>
 
           <label class="issue-row">
             <span class="issue-label">Details &amp; steps</span>
-            <textarea class="mod-textarea" id="issueBody" placeholder="What happened, how to reproduce it, and any log links..."></textarea>
+            <textarea class="mod-textarea" id="issueBody" required placeholder="What happened, how to reproduce it, and any log links..."></textarea>
           </label>
 
           <div class="issue-actions">
-            <button class="mod-btn primary" id="issueCopy" type="button" data-pad="4" data-radius="20">
-              <iconify-icon icon="ph:copy-bold" width="14" height="14" aria-hidden="true"></iconify-icon>
-              <span>Copy report</span>
+            <button class="mod-btn primary" id="issueSubmit" type="submit" data-pad="4" data-radius="20">
+              <iconify-icon icon="ph:paper-plane-tilt-bold" width="14" height="14" aria-hidden="true"></iconify-icon>
+              <span>Submit report</span>
             </button>
-            <a class="mod-btn" href="https://discord.com/users/204625571865427968" target="_blank" rel="noopener" data-pad="4" data-radius="20">
-              <iconify-icon icon="ph:discord-logo-bold" width="14" height="14" aria-hidden="true"></iconify-icon>
-              <span>Send on Discord</span>
-            </a>
+            <button class="mod-btn" id="issueCopy" type="button" data-pad="4" data-radius="20">
+              <iconify-icon icon="ph:copy-bold" width="14" height="14" aria-hidden="true"></iconify-icon>
+              <span>Copy</span>
+            </button>
             <button class="mod-btn ghost" id="issueClear" type="button" data-pad="4" data-radius="20">
               <span>Clear</span>
             </button>
+            <span class="issue-status" id="issueStatus" role="status" aria-live="polite"></span>
           </div>
         </form>
 
@@ -124,7 +133,7 @@
             <ul class="issue-list">
               <li>
                 <iconify-icon icon="ph:file-text-bold" width="14" height="14" aria-hidden="true"></iconify-icon>
-                <span>Include your <code>latest.log</code> or crash report from <code>.minecraft/logs</code>.</span>
+                <span>Paste a link to your <code>latest.log</code> or crash report from <code>.minecraft/logs</code> (e.g. mclo.gs).</span>
               </li>
               <li>
                 <iconify-icon icon="ph:stack-bold" width="14" height="14" aria-hidden="true"></iconify-icon>
@@ -138,10 +147,10 @@
           </div>
 
           <div class="issue-side-foot">
-            <p class="issue-side-note">Fill out the fields, copy the formatted report, and DM it to me on Discord along with your log file.</p>
+            <p class="issue-side-note">Reports are sent directly to Discord. Leave your username if you want a reply.</p>
             <div>
-              <a class="p2-w-btn" href="../lumen-lyrics/" data-pad="4" data-radius="18">
-                <span>Lumen Lyrics</span>
+              <a class="p2-w-btn" href="https://discord.com/users/204625571865427968" target="_blank" rel="noopener" data-pad="4" data-radius="18">
+                <span>DM on Discord</span>
                 <iconify-icon icon="ph:arrow-up-right-bold" width="11" height="11" aria-hidden="true"></iconify-icon>
               </a>
             </div>

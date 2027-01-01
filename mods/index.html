@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>fenstic / mods</title>
+  <meta property="og:title" content="fenstic / mods">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="../logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="fenstic / mods">
+  <meta name="twitter:image" content="../logo.png">
+  <meta name="theme-color" content="#2563EB">
+  <link rel="icon" href="../logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="../logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,slnt,wdth,wght,GRAD,ROND@6..144,-10..0,25..151,1..1000,0..100,0..100&display=swap">
+  <link rel="stylesheet" href="../css/style.css?v=35">
+  <link rel="stylesheet" href="../css/mods.css?v=16">
+  <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" defer></script>
+  <script src="../js/core.js" defer></script>
+  <script src="../js/loader.js" defer></script>
+  <script src="../js/background.js?v=4" defer></script>
+  <script src="../js/text-fx.js?v=5" defer></script>
+  <script src="../js/cursor.js?v=3" defer></script>
+  <script src="../js/time.js" defer></script>
+  <script src="../js/discord.js" defer></script>
+  <script src="../js/stack.js?v=2" defer></script>
+  <script src="../js/mods.js?v=13" defer></script>
+  <script src="../js/main.js?v=3" defer></script>
+</head>
+<body>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <main class="mod-shell">
+    <header class="mod-topbar">
+      <a class="view-trigger is-back" href="../" data-pad="6">
+        <iconify-icon class="trig-ic" icon="ph:arrow-left-bold" width="15" height="15" aria-hidden="true"></iconify-icon>
+        <span>fenstic</span>
+      </a>
+      <a class="view-trigger is-fwd" href="issues/" data-pad="6">
+        <span>Issues</span>
+        <iconify-icon class="trig-ic" icon="ph:arrow-right-bold" width="15" height="15" aria-hidden="true"></iconify-icon>
+      </a>
+    </header>
+
+    <section class="mod-main">
+      <div class="mod-hero">
+        <div class="mod-hero-text">
+          <div class="name-stage" id="nameStage">
+            <h1 class="hero-name mod-title" id="heroName" aria-label="mods">mods</h1>
+          </div>
+          <p class="mod-lead">Minecraft mods I've made.</p>
+        </div>
+      </div>
+
+      <ul class="mod-matrix" id="modsGrid" data-in="mod"></ul>
+
+      <div class="p2-worked-bar" data-in="mod-2">
+        <div class="p2-w-slot">
+          <span class="mod-aux-icon">
+            <img src="../images/assets/warning.png" alt="">
+          </span>
+          <div class="p2-w-info">
+            <div class="p2-w-top">
+              <a class="p2-w-name" data-pad="4" href="issues/">
+                <span>Issues</span>
+                <iconify-icon class="p2-arr" icon="ph:arrow-up-right-bold" width="13" height="13" aria-hidden="true"></iconify-icon>
+              </a>
+            </div>
+            <span class="p2-w-desc">Found a bug or crash in one of my mods?</span>
+          </div>
+          <div class="p2-w-acts">
+            <a class="p2-w-btn" href="issues/" data-pad="4" data-radius="18">
+              <span>Report</span>
+              <iconify-icon icon="ph:arrow-right-bold" width="11" height="11" aria-hidden="true"></iconify-icon>
+            </a>
+          </div>
+        </div>
+
+        <div class="p2-w-slot">
+          <span class="mod-aux-icon">
+            <img src="../logo.png" alt="">
+          </span>
+          <div class="p2-w-info">
+            <div class="p2-w-top">
+              <a class="p2-w-name" data-pad="4" href="../#projects">
+                <span>Projects</span>
+                <iconify-icon class="p2-arr" icon="ph:arrow-up-right-bold" width="13" height="13" aria-hidden="true"></iconify-icon>
+              </a>
+            </div>
+            <span class="p2-w-desc">Bots, web tools, and other stuff I've built.</span>
+          </div>
+          <div class="p2-w-acts">
+            <a class="p2-w-btn" href="../#projects" data-pad="4" data-radius="18">
+              <span>View all</span>
+              <iconify-icon icon="ph:arrow-right-bold" width="11" height="11" aria-hidden="true"></iconify-icon>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="deck" data-in="deck">
+      <div class="dc">
+        <a class="av-box" data-cursor="round" data-pad="10" href="https://discord.com/users/204625571865427968" target="_blank" rel="noopener" aria-label="Open Discord profile">
+          <span class="av-ring" aria-hidden="true"></span>
+          <img class="av-img" id="avatar" alt="Discord avatar" src="https://cdn.discordapp.com/embed/avatars/0.png">
+        </a>
+        <div class="dc-meta">
+          <strong class="dc-name" id="dn">fenstic</strong>
+          <span class="dc-handle" id="un">@fenstic</span>
+        </div>
+      </div>
+
+      <nav class="foot-links" aria-label="Links">
+        <a class="foot-link" href="https://discord.com/users/204625571865427968" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m13.404 5l.696-1.436a1 1 0 0 1 1.006-.558c1.779.19 3.442.617 4.912 1.685c.183.133.315.324.376.542c.672 2.43 1.189 4.914 1.394 7.43c.072.885.105 1.776.06 2.663c-.034.645-.102 1.3-.292 1.919q-.016.053-.039.104c-.734 1.689-2.134 3.65-4.187 3.651c-.83-.001-1.579-.941-2.007-1.552a7 7 0 0 1-.702-1.236c-.864.165-1.742.245-2.621.238a13.4 13.4 0 0 1-2.621-.238a7 7 0 0 1-.702 1.236C8.249 20.059 7.5 20.999 6.67 21c-2.053-.001-3.453-1.962-4.187-3.651a1 1 0 0 1-.039-.104c-.19-.619-.258-1.274-.292-1.919a20 20 0 0 1 .06-2.663c.205-2.516.722-5 1.394-7.43c.061-.218.193-.409.376-.542c1.47-1.068 3.133-1.495 4.912-1.685a1 1 0 0 1 1.006.558L10.596 5ZM7 12a2 2 0 1 0 3.999.001A2 2 0 0 0 7 12m6 0a2 2 0 1 0 3.999.001A2 2 0 0 0 13 12"/></svg>
+          <span>Discord</span>
+        </a>
+        <a class="foot-link" href="https://www.instagram.com/fenstiq/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 2h8a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V8a6 6 0 0 1 6-6m9.01 4H17a1 1 0 0 0 0 2h.01a1 1 0 0 0 0-2M7.428 9.849A5.4 5.4 0 0 0 7 12c0 .737.132 1.474.428 2.151C8.224 15.97 10.049 17 12 17a5.3 5.3 0 0 0 1.804-.308c1.234-.439 2.241-1.336 2.768-2.541A5.4 5.4 0 0 0 17 12c0-.737-.132-1.474-.428-2.151C15.776 8.03 13.951 7 12 7a5.3 5.3 0 0 0-1.804.308c-1.234.439-2.241 1.336-2.768 2.541M15 12c0 .864-.255 1.666-.914 2.253c-1.124.998-3.048.998-4.172 0C9.255 13.666 9 12.864 9 12s.255-1.666.914-2.253c1.124-.998 3.048-.998 4.172 0c.659.587.914 1.389.914 2.253"/></svg>
+          <span>Instagram</span>
+        </a>
+        <a class="foot-link" href="https://github.com/fenstic/boris" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 20.156c-.765.029-1.529-.127-2.198-.506a4.7 4.7 0 0 1-1.069-.856a11 11 0 0 1-.729-.876q-.454-.588-.658-.76C3.25 17.076 3.131 17 3 17a1 1 0 0 1 0-2c1.221 0 1.915.826 2.587 1.696c.344.446.702.931 1.202 1.215c.369.209.793.27 1.211.243V18c0-.749.027-1.481.295-2.19c-2.083-.477-3.829-1.805-4.696-3.784C3.183 11.073 3 10.037 3 9c0-1.117.316-2.187.895-3.14c-.316-1.087-.242-2.183.177-3.231A1 1 0 0 1 5 2c.416 0 .833.067 1.241.141a16 16 0 0 1 2.832.814a13.1 13.1 0 0 1 5.854 0a16 16 0 0 1 2.832-.814C18.167 2.067 18.584 2 19 2c.409 0 .777.249.928.629c.419 1.048.493 2.144.177 3.231c.579.953.895 2.023.895 3.14c0 1.037-.183 2.073-.599 3.026c-.867 1.979-2.613 3.307-4.696 3.784c.268.709.295 1.441.295 2.19v3a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1Z"/></svg>
+          <span>Source</span>
+        </a>
+      </nav>
+
+      <div class="foot-nums" aria-label="Time and countdown">
+        <span class="num-clock" id="clock">--:--:--</span>
+        <span class="num-div" aria-hidden="true">/</span>
+        <span class="num-cd" id="countdown">--:--:--:--</span>
+      </div>
+    </footer>
+  </main>
+
+  <div class="cur" id="cur" aria-hidden="true">
+    <i class="k tl"></i><i class="k tr"></i><i class="k bl"></i><i class="k br"></i>
+  </div>
+</body>
+</html>
